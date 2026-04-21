@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Healthcare Symptom Checker</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Educational Triage</p>
+        <h1>Healthcare Symptom Checker</h1>
+        <p class="lede">
+          Describe symptoms in plain language. The tool returns likely condition categories and
+          suggested next steps, with a safety-first disclaimer on every result.
+        </p>
+        <div class="disclaimer-banner">
+          Not for diagnosis. If symptoms are severe, sudden, or involve trouble breathing, chest pain,
+          stroke-like signs, severe bleeding, or suicidal thoughts, seek emergency care immediately.
+        </div>
+      </section>
+
+      <section class="panel grid">
+        <form id="checker-form" class="card form-card">
+          <label for="symptoms">Symptoms</label>
+          <textarea
+            id="symptoms"
+            name="symptoms"
+            rows="8"
+            placeholder="Example: I have had a sore throat, cough, fever, and fatigue for two days."
+            required
+          ></textarea>
+          <button type="submit">Check Symptoms</button>
+          <p class="hint">This output is educational only and not a medical diagnosis.</p>
+        </form>
+
+        <section class="card result-card">
+          <div class="result-header">
+            <h2>Assessment</h2>
+            <span id="urgency-pill" class="pill muted">Awaiting input</span>
+          </div>
+          <div id="result-empty" class="empty-state">
+            Submit symptoms to see probable conditions, recommended next steps, and the safety
+            disclaimer.
+          </div>
+          <div id="result-content" class="hidden">
+            <h3>Probable Conditions</h3>
+            <ul id="conditions"></ul>
+            <h3>Recommended Next Steps</h3>
+            <ul id="recommendations"></ul>
+            <div class="meta">
+              <p><strong>Source:</strong> <span id="result-source"></span></p>
+              <p id="result-disclaimer" class="disclaimer-text"></p>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="panel">
+        <div class="history-head">
+          <h2>Recent Checks</h2>
+          <button id="refresh-history" class="secondary" type="button">Refresh</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

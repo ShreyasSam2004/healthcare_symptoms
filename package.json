@@ -1,0 +1,17 @@
+{
+  "name": "healthcare-symptom-checker",
+  "version": "1.0.0",
+  "description": "Educational symptom checker with a safety-first backend API and optional frontend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js"
+  },
+  "keywords": [
+    "healthcare",
+    "symptom-checker",
+    "llm",
+    "educational"
+  ],
+  "license": "MIT"
+}

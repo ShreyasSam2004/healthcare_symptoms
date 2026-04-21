@@ -1,0 +1,242 @@
+:root {
+  --bg: #f3efe5;
+  --panel: rgba(255, 253, 249, 0.82);
+  --panel-strong: #fffdf8;
+  --line: rgba(62, 44, 24, 0.14);
+  --text: #1d1208;
+  --muted: #655446;
+  --accent: #0f766e;
+  --accent-2: #b45309;
+  --danger: #b42318;
+  --shadow: 0 24px 80px rgba(42, 30, 16, 0.1);
+  --radius: 24px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(15, 118, 110, 0.14), transparent 30%),
+    radial-gradient(circle at top right, rgba(180, 83, 9, 0.16), transparent 28%),
+    linear-gradient(180deg, #f6f1e8 0%, #efe7d8 100%);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0 64px;
+}
+
+.hero {
+  padding: 16px 0 24px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  max-width: 11ch;
+}
+
+.lede {
+  max-width: 62ch;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 16px 0 0;
+}
+
+.disclaimer-banner {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border: 1px solid rgba(180, 35, 24, 0.2);
+  background: rgba(255, 246, 243, 0.9);
+  border-radius: 18px;
+  line-height: 1.5;
+}
+
+.panel {
+  margin-top: 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 20px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.form-card,
+.result-card {
+  padding: 24px;
+}
+
+label {
+  display: block;
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.82);
+  resize: vertical;
+}
+
+textarea:focus,
+button:focus {
+  outline: 2px solid rgba(15, 118, 110, 0.24);
+  outline-offset: 2px;
+}
+
+button {
+  margin-top: 16px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), #115e59);
+  color: white;
+  padding: 14px 20px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.secondary {
+  margin-top: 0;
+  background: #efe3cb;
+  color: var(--text);
+}
+
+.hint,
+.empty-state,
+.meta,
+.history-item p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.result-header,
+.history-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.pill.muted {
+  background: #efe6d9;
+  color: var(--muted);
+}
+
+.pill.routine,
+.pill.soon {
+  background: rgba(15, 118, 110, 0.12);
+  color: #0f766e;
+}
+
+.pill.urgent,
+.pill.emergency {
+  background: rgba(180, 35, 24, 0.12);
+  color: var(--danger);
+}
+
+ul {
+  padding-left: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+.disclaimer-text {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.history-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.history-item {
+  padding: 18px 20px;
+  background: var(--panel-strong);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+
+.history-item h3 {
+  font-size: 1.05rem;
+}
+
+.history-item time {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .shell {
+    width: min(100% - 20px, 1120px);
+    padding-top: 28px;
+  }
+
+  .form-card,
+  .result-card {
+    padding: 18px;
+  }
+}
